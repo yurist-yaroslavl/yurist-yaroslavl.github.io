@@ -367,6 +367,37 @@ section .k{justify-content:flex-start}.k::before{width:9px;height:9px;transform:
 .stage>svg.plx-rays{position:absolute;left:0;top:0;width:100%;filter:none;overflow:visible}
 .stage>svg.plx-scales{position:relative}
 .hero .w>div:first-child{position:relative;z-index:2}
+
+/* фото-герой */
+body::after{display:none}
+.hero{min-height:min(860px,100vh);padding:120px 0 70px;display:flex;align-items:center;background:#0d0705}
+.hero::before,.hero::after,.hero .bg,.hero .grid,.hero .orb{display:none}
+.hero .shot{position:absolute;inset:-4% 0 0;z-index:-1;will-change:transform}
+.hero .shot img{width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0705 8%,transparent 62%),linear-gradient(0deg,#0d0705 0,transparent 26%)}
+.hero .w{display:block}
+.hero .w>div:first-child{max-width:600px;margin:0}
+.hero .w{width:100%}
+.k,.eyebrow,.st .no{text-transform:none!important;letter-spacing:0!important}
+.grad,h2 em,h3 em,.price b{background:none!important;-webkit-text-fill-color:currentColor!important;color:#e2c084!important}
+.hero h1{font-size:clamp(40px,4.8vw,70px);line-height:1.04;margin:0 0 22px}
+.hero h1 em,h2 em{background:none;-webkit-text-fill-color:currentColor;color:#e2c084;font-style:normal}
+.hero .price1{font-size:19px;color:#f1ead9;margin-bottom:30px}
+.btn.g{background:#d9b776;box-shadow:none}.btn.g:hover{background:#ecd29b}
+.hero .cta .btn{background:transparent;color:#f4eee0;border:1px solid rgba(244,238,224,.34);box-shadow:none}
+.hero .cta .btn:first-child{background:#d9b776;color:#17110a;border-color:#d9b776}
+.hero .calclink{display:inline-block;margin-top:20px}
+.nav,.top{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.trust{padding:30px 0;border-bottom:1px solid rgba(217,183,118,.2)}
+.trust .proof{margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media(max-width:900px){
+.hero{min-height:0;display:block;padding:72px 0 36px}
+.hero .shot{position:relative;inset:auto;height:34vh;min-height:230px;margin-bottom:-26px}
+.hero .shot img{object-position:center}
+.hero .shot::after{background:linear-gradient(0deg,#0d0705 2%,transparent 45%)}
+.hero h1{font-size:34px}.hero .price1{font-size:17px}
+.trust .proof{grid-template-columns:1fr;gap:16px}}
+.trust .who{margin:0 0 18px;color:#e2c084;font-size:15px}
 </style>
 <!-- metrika --><script>(function(w,d){"use strict";if(w.__analyticsChoice)return;w.__analyticsChoice=true;var id=115016045,key='metric-choice-v3:'+location.pathname.replace(/index\.html$/,''),on=false,tag=null,choice=null;function read(){try{return localStorage.getItem(key)}catch(e){return null}}function allowedURL(){return !location.hash.includes('=')&&!location.search&&!/[@%]|\d{7}/.test(location.pathname)}function from(){try{var u=new URL(d.referrer);return /^https?:$/.test(u.protocol)&&u.host!==location.host?u.origin+'/':''}catch(e){return ''}}var ref=from();function clean(){try{var p=new URLSearchParams(location.search),k=[];p.forEach(function(v,n){if(/^(utm_[a-z]+|yclid|ysclid|gclid|fbclid|_openstat)$/.test(n))k.push(n)});if(k.length){k.forEach(function(n){p.delete(n)});var q=p.toString();history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}}catch(e){}}function start(){if(on||choice!=='yes')return;clean();if(!allowedURL())return;try{Object.defineProperty(d,'referrer',{configurable:true,get:function(){return ref}})}catch(e){}if(d.referrer!==ref)return;on=true;w.ym=w.ym||function(){(w.ym.a=w.ym.a||[]).push(arguments)};w.ym.l=Date.now();tag=d.createElement('script');tag.async=true;tag.referrerPolicy='no-referrer';tag.src='https://mc.yandex.ru/metrika/tag.js';d.head.appendChild(tag);w.ym(id,'init',{defer:true,trackLinks:false,accurateTrackBounce:false,webvisor:false,clickmap:false});w.ym(id,'hit',location.origin+location.pathname,{referer:ref});}function stop(){if(!on)return;on=false;if(tag)tag.remove();if(w.ym&&Array.isArray(w.ym.a))w.ym.a.length=0;try{if(w.ym)w.ym(id,'destruct')}catch(e){}}w.metrikaGoal=function(name){if(on&&choice==='yes'&&allowedURL()&&/^(download|telegram|infostart|vk|mail|copy|calc)$/.test(name))w.ym(id,'reachGoal',name)};d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&/^https?:$/.test(a.protocol)&&/\.(exe|msi|apk|dmg|zip)$/i.test(a.pathname))w.metrikaGoal('download');else if(a&&/^(t\.me|telegram\.me)$/.test(a.hostname))w.metrikaGoal('telegram');else if(a&&/(^|\.)infostart\.ru$/.test(a.hostname))w.metrikaGoal('infostart');else if(a&&a.hostname==='vk.me')w.metrikaGoal('vk');else if(a&&a.protocol==='mailto:')w.metrikaGoal('mail');},true);function mount(){var host=d.createElement('div');host.id='analytics-choice';var root=host.attachShadow({mode:'open'});root.innerHTML=`<style>:host{all:initial}*{box-sizing:border-box}section,button,a{font:14px/1.45 system-ui,sans-serif}section{position:fixed;bottom:14px;left:14px;z-index:2147483645;width:min(410px,calc(100vw - 28px));max-height:80vh;overflow:auto;background:white;color:#1b2c37;border:1px solid #b8c5cc;border-radius:16px;box-shadow:0 6px 26px #14293825;padding:18px;text-align:left}h2{font:600 17px/1.35 system-ui,sans-serif;margin:0 0 7px}p{margin:0 0 14px}nav{display:flex;gap:6px;flex-wrap:wrap}button,a{color:#174c67;cursor:pointer}button{padding:8px 11px;background:#edf5fa;border:1px solid #a2bac5;border-radius:9px;font-weight:600}button:hover,button:focus-visible{background:#d7eaf3}#more,#close{background:transparent;text-decoration:underline;border:0}#settings{position:fixed;left:8px;bottom:8px;font-size:12px;padding:5px 9px;z-index:2147483644;color:#214355;background:#fff}@media(max-width:700px){#settings{bottom:92px;font-size:11px;padding:4px 8px}section{left:8px;bottom:var(--metric-bottom,8px);width:calc(100vw - 16px);max-height:40vh;padding:10px 12px}section,button,a{font-size:12.5px}h2{font-size:14px;margin-bottom:4px}p{margin-bottom:7px}button{padding:6px 10px}}[hidden]{display:none!important}</style><button id="settings" hidden>Настройки аналитики</button><section role="region" aria-labelledby="heading"><h2 id="heading">Разрешить Яндекс Метрику?</h2><p>Считаем посещения, чтобы понимать, сколько людей открывает сайт. Решение можно изменить в настройках аналитики. Сайт работает и при отказе.</p><nav><button id="yes">Разрешить</button><button id="no">Отказаться</button><button id="more" aria-expanded="false">Подробнее</button></nav><div id="detail" hidden><h2>Настройки аналитики</h2><p>Если вы разрешите аналитику, Яндекс Метрика сможет использовать файлы cookie и получать данные о посещении, включая IP-адрес, сведения о браузере и устройстве, адрес сайта, с которого вы пришли (без страницы и запроса), нажатия на ссылки Telegram, ВКонтакте, почты, Инфостарта и скачивания, копирование сообщения и использование калькуляторов (без введённых данных). Вебвизор выключен. Выбор сохраняется в этом браузере. Отказ остановит дальнейшую отправку событий с этой страницы.</p><a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Яндекса</a><button id="close">Закрыть</button></div></section>`;d.body.appendChild(host);function el(sel){return root.querySelector(sel)}function details(show){el('#detail').hidden=!show;el('#more').setAttribute('aria-expanded',String(show))}function panel(show){el('section').hidden=!show;el('#settings').hidden=show;details(false)}function apply(v){choice=v==='yes'||v==='no'?v:null;panel(!choice);if(choice==='yes')start();else stop()}function choose(v){try{localStorage.setItem(key,v)}catch(e){try{localStorage.removeItem(key)}catch(ignored){}}apply(v);el('#settings').focus()}el('#yes').onclick=function(){choose('yes')};el('#no').onclick=function(){choose('no')};el('#more').onclick=function(){details(el('#detail').hidden)};el('#settings').onclick=function(){panel(true);details(true);el('#yes').focus()};el('#close').onclick=function(){panel(false);el('#settings').focus()};root.addEventListener('keydown',function(e){if(e.key==='Escape'){panel(false);el('#settings').focus()}});w.addEventListener('storage',function(e){if(e.key===key||e.key===null)apply(read())});w.addEventListener('pageshow',function(e){if(e.persisted)apply(read())});apply(read());}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',mount,{once:true});else mount()})(window,document);</script></head>
 <body>
@@ -378,38 +409,26 @@ section .k{justify-content:flex-start}.k::before{width:9px;height:9px;transform:
 </div></nav>
 
 <header class="hero" id="top">
+ <div class="shot"><picture><source media="(max-width:900px)" srcset="hero-m.webp"><img src="hero.webp" alt="Старинные весы, документы и перьевая ручка на дубовом столе" fetchpriority="high" width="1536" height="1024"></picture></div>
  <div class="bg"></div><div class="grid"></div><div class="orb a"></div><div class="orb b"></div>
  <div class="w">
   <div>
-   <span class="eyebrow rv"><i></i>Юрист Валерий Пьяньков · ИП, не адвокат · Ярославль</span>
    <h1 class="rv d1">Не выплатили расчёт, заблокировали карту, УК не чинит крышу? <em>Скажу, что делать</em></h1>
    <p class="price1 rv d2">Разбор бесплатно. Документы от 1 000 ₽, сумму называю заранее.</p>
-   <p class="lead rv d2">Разбираю вашу ситуацию, объясняю простым языком, что делать, готовлю документы и сопровождаю на каждом шаге: трудовые споры, ЖКХ, долги, блокировки счетов, соцвыплаты, наследство и земля.</p>
    
    <div class="cta three rv d3"><a class="btn g" data-contact="vk" href="https://vk.me/razbor_po_zakonu" target="_blank" rel="noopener">Написать в ВК</a><a class="btn g" data-contact="tg" href="https://t.me/pyankov_vv" target="_blank" rel="noopener">Telegram</a><a class="btn o" data-contact="mail" href="mailto:pyankov.v.v@mail.ru">Почта</a></div>
    <a class="calclink rv d3" href="#kalkulyatory">Или посчитать самому</a>
+  </div>
+  
+ </div>
+</header>
+
+<div class="trust"><div class="w"><p class="who">Юрист Валерий Пьяньков, ИП, не адвокат, Ярославль</p>
    <div class="proof rv d3">
     <div><b>Опираюсь на закон</b>Даю ссылки на статьи, а не общие слова</div>
     <div><b>Готовлю документы</b>Претензия, жалоба, иск, обращение</div>
     <div><b>Не обещаю «100%»</b>Честно оцениваю шансы до начала работы</div>
-   </div>
-  </div>
-  <div class="stage rv d2"><svg class="plx-rays" viewBox="0 0 500 540" aria-hidden="true"><g stroke="#d4af6a" stroke-opacity=".16"><line x1="250" y1="300" x2="-40" y2="300"/><line x1="250" y1="300" x2="-36" y2="255"/><line x1="250" y1="300" x2="-26" y2="210"/><line x1="250" y1="300" x2="-8" y2="168"/><line x1="250" y1="300" x2="15" y2="130"/><line x1="250" y1="300" x2="45" y2="95"/><line x1="250" y1="300" x2="80" y2="65"/><line x1="250" y1="300" x2="118" y2="42"/><line x1="250" y1="300" x2="160" y2="24"/><line x1="250" y1="300" x2="205" y2="14"/><line x1="250" y1="300" x2="250" y2="10"/><line x1="250" y1="300" x2="295" y2="14"/><line x1="250" y1="300" x2="340" y2="24"/><line x1="250" y1="300" x2="382" y2="42"/><line x1="250" y1="300" x2="420" y2="65"/><line x1="250" y1="300" x2="455" y2="95"/><line x1="250" y1="300" x2="485" y2="130"/><line x1="250" y1="300" x2="508" y2="168"/><line x1="250" y1="300" x2="526" y2="210"/><line x1="250" y1="300" x2="536" y2="255"/><line x1="250" y1="300" x2="540" y2="300"/></g>
-<g fill="none" stroke="#d4af6a" stroke-opacity=".45"><path d="M40 300a210 210 0 0 1 420 0"/><path d="M56 300a194 194 0 0 1 388 0" stroke-opacity=".2"/></g></svg><svg class="plx-scales" viewBox="0 0 500 540" aria-hidden="true"><defs><linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f2e0c"/><stop offset="0.22" stop-color="#a9843f"/><stop offset="0.42" stop-color="#fff1c4"/><stop offset="0.6" stop-color="#d4af6a"/><stop offset="0.85" stop-color="#7a5c1f"/><stop offset="1" stop-color="#2e2108"/></linearGradient><linearGradient id="brassv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f2e0c"/><stop offset="0.22" stop-color="#a9843f"/><stop offset="0.42" stop-color="#fff1c4"/><stop offset="0.6" stop-color="#d4af6a"/><stop offset="0.85" stop-color="#7a5c1f"/><stop offset="1" stop-color="#2e2108"/></linearGradient>
-<radialGradient id="ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff6d6"/><stop offset=".5" stop-color="#d4af6a"/><stop offset="1" stop-color="#4a3710"/></radialGradient>
-<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d4af6a" stop-opacity=".34"/><stop offset="1" stop-color="#d4af6a" stop-opacity="0"/></radialGradient></defs>
-<circle cx="250" cy="260" r="250" fill="url(#halo)"/>
-
-<ellipse cx="250" cy="512" rx="190" ry="14" fill="#000" opacity=".55"/>
-<path d="M150 478h200l18 30H132z" fill="url(#brass)"/><rect x="176" y="458" width="148" height="20" rx="4" fill="url(#brass)"/>
-<path d="M214 458c6-26 20-30 26-52h20c6 22 20 26 26 52z" fill="url(#brass)"/>
-<rect x="241" y="100" width="18" height="312" rx="6" fill="url(#brass)"/>
-<g fill="url(#brass)"><rect x="233" y="404" width="34" height="9" rx="4"/><rect x="235" y="246" width="30" height="8" rx="4"/><rect x="235" y="176" width="30" height="8" rx="4"/></g>
-<path d="M92 146C150 130 205 150 250 132C295 150 350 130 408 146l-2 9C350 144 300 166 250 150C200 166 150 144 94 155z" fill="url(#brass)"/>
-<circle cx="250" cy="138" r="17" fill="url(#ball)"/><path d="M250 54l13 34-13 14-13-14z" fill="url(#brassv)"/><circle cx="250" cy="94" r="11" fill="url(#ball)"/>
-<g stroke="#c9a55f" stroke-width="1.6" fill="none"><path d="M98 150L32 318M98 150L164 318M98 150V318"/></g><path d="M24 318C36 370 160 370 172 318Z" fill="url(#brass)"/><ellipse cx="98" cy="318" rx="74" ry="11" fill="url(#brassv)" stroke="#fff1c4" stroke-width="1"/><circle cx="98" cy="150" r="7" fill="url(#ball)"/><g stroke="#c9a55f" stroke-width="1.6" fill="none"><path d="M402 150L336 318M402 150L468 318M402 150V318"/></g><path d="M328 318C340 370 464 370 476 318Z" fill="url(#brass)"/><ellipse cx="402" cy="318" rx="74" ry="11" fill="url(#brassv)" stroke="#fff1c4" stroke-width="1"/><circle cx="402" cy="150" r="7" fill="url(#ball)"/></svg></div>
- </div>
-</header>
+   </div></div></div>
 
 <section class="free-s"><div class="w"><div class="fb rv">
  <div class="fbt"><span class="fbk">Бесплатно</span><h2>Консультация и разбор вашей ситуации</h2>
@@ -726,16 +745,9 @@ $$('a[href="#mfc"]').forEach(function(a){a.addEventListener('click',function(e){
 })();
 </script>
 <script>
-/* фон и весы уезжают медленнее текста; при «уменьшении движения» эффекта нет */
-(function(){var hero=document.querySelector('.hero'),r=document.querySelector('.plx-rays'),v=document.querySelector('.plx-scales');
-if(!hero||!r||!v)return;var still=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width:901px)'),busy=false;
-function draw(){busy=false;var y=Math.max(0,Math.min(window.scrollY,hero.offsetHeight)),on=!still.matches,w=wide.matches;
-r.style.transform=on?'translate3d(0,'+y*(w?.55:.3)+'px,0)':'';
-v.style.transform=on?'translate3d(0,'+y*(w?.28:.14)+'px,0)':'';
-var o=on&&!w?Math.max(.25,1-y/520):1;r.style.opacity=v.style.opacity=o}
-function ask(){if(!busy){busy=true;requestAnimationFrame(draw)}}
-addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
-if(still.addEventListener)still.addEventListener('change',ask);draw()})();
+(function(){var h=document.querySelector('.hero'),s=h.querySelector('.shot');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(min-width:901px)').matches)return;
+addEventListener('scroll',function(){var y=Math.min(scrollY,h.offsetHeight);s.style.transform='translate3d(0,'+y*.3+'px,0)'},{passive:true})})();
 </script>
 </body>
 </html>
