@@ -398,6 +398,33 @@ body::after{display:none}
 .hero h1{font-size:34px}.hero .price1{font-size:17px}
 .trust .proof{grid-template-columns:1fr;gap:16px}}
 .trust .who{margin:0 0 18px;color:#e2c084;font-size:15px}
+
+/* глубина: зависший фон и горизонтальные шаги */
+body{overflow-x:clip}
+.hero{clip-path:inset(0)}
+.hero .shot{position:fixed;inset:0;height:100vh;height:100lvh;will-change:transform}
+.lead-s{position:relative;clip-path:inset(0);isolation:isolate;background:#0d0705!important}
+.lead-s .fix{position:fixed;inset:0;height:100lvh;z-index:-1;background:linear-gradient(rgba(13,7,5,.72),rgba(13,7,5,.72)),url(hero.webp) center/cover}
+@media(max-width:900px){
+.hero{display:block;padding:44vh 0 40px}
+.hero .shot{position:fixed;inset:0;height:100lvh;min-height:0;margin:0}
+.hero .shot img{object-position:center top}
+.hero .shot::after{background:linear-gradient(0deg,#0d0705 34%,transparent 62%)}
+.lead-s .fix{background-position:right center}}
+.hz-on{padding:0!important;background:#122144!important}
+.hz-on .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;isolation:isolate}
+.hz-on .far{position:absolute;top:0;bottom:0;left:0;width:150%;z-index:-3;background:url(columns.webp) right center/cover;will-change:transform}
+.hz-on .veil{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(18,33,68,.88),rgba(18,33,68,.35))}
+.hz-on .word{position:absolute;left:0;bottom:4vh;z-index:-1;white-space:nowrap;font:700 clamp(90px,17vw,240px)/1 var(--serif);color:rgba(226,192,132,.2);will-change:transform}
+.hz-on .pin>.w{width:100%}
+.hz-on .steps{display:flex;width:max-content;gap:28px;padding:34px 12vw 0 max(22px,calc((100vw - 1140px)/2));will-change:transform}
+.hz-on .steps::before{display:none}
+.hz-on .st{width:min(440px,80vw);flex:none;opacity:1!important;transform:none!important;padding:32px 30px;background:#0b1020;border:1px solid rgba(226,192,132,.35);border-radius:4px;box-shadow:0 40px 60px -30px rgba(0,0,0,.8)}
+.free-s{margin-top:0!important;padding-top:44px!important}
+.hz-on .st .no{transform:none;margin-bottom:20px}
+.hz-on .word{color:rgba(226,192,132,.34);bottom:1vh}
+@media(max-height:850px){.hz-on .sub{display:none}.hz-on .steps{padding-top:8px}}
+@media(max-width:900px){.hz-on .sub{display:none}.hz-on h2{font-size:28px}.hz-on .st{padding:24px 22px}.hz-on .word{bottom:100px}}
 </style>
 <!-- metrika --><script>(function(w,d){"use strict";if(w.__analyticsChoice)return;w.__analyticsChoice=true;var id=115016045,key='metric-choice-v3:'+location.pathname.replace(/index\.html$/,''),on=false,tag=null,choice=null;function read(){try{return localStorage.getItem(key)}catch(e){return null}}function allowedURL(){return !location.hash.includes('=')&&!location.search&&!/[@%]|\d{7}/.test(location.pathname)}function from(){try{var u=new URL(d.referrer);return /^https?:$/.test(u.protocol)&&u.host!==location.host?u.origin+'/':''}catch(e){return ''}}var ref=from();function clean(){try{var p=new URLSearchParams(location.search),k=[];p.forEach(function(v,n){if(/^(utm_[a-z]+|yclid|ysclid|gclid|fbclid|_openstat)$/.test(n))k.push(n)});if(k.length){k.forEach(function(n){p.delete(n)});var q=p.toString();history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}}catch(e){}}function start(){if(on||choice!=='yes')return;clean();if(!allowedURL())return;try{Object.defineProperty(d,'referrer',{configurable:true,get:function(){return ref}})}catch(e){}if(d.referrer!==ref)return;on=true;w.ym=w.ym||function(){(w.ym.a=w.ym.a||[]).push(arguments)};w.ym.l=Date.now();tag=d.createElement('script');tag.async=true;tag.referrerPolicy='no-referrer';tag.src='https://mc.yandex.ru/metrika/tag.js';d.head.appendChild(tag);w.ym(id,'init',{defer:true,trackLinks:false,accurateTrackBounce:false,webvisor:false,clickmap:false});w.ym(id,'hit',location.origin+location.pathname,{referer:ref});}function stop(){if(!on)return;on=false;if(tag)tag.remove();if(w.ym&&Array.isArray(w.ym.a))w.ym.a.length=0;try{if(w.ym)w.ym(id,'destruct')}catch(e){}}w.metrikaGoal=function(name){if(on&&choice==='yes'&&allowedURL()&&/^(download|telegram|infostart|vk|mail|copy|calc)$/.test(name))w.ym(id,'reachGoal',name)};d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&/^https?:$/.test(a.protocol)&&/\.(exe|msi|apk|dmg|zip)$/i.test(a.pathname))w.metrikaGoal('download');else if(a&&/^(t\.me|telegram\.me)$/.test(a.hostname))w.metrikaGoal('telegram');else if(a&&/(^|\.)infostart\.ru$/.test(a.hostname))w.metrikaGoal('infostart');else if(a&&a.hostname==='vk.me')w.metrikaGoal('vk');else if(a&&a.protocol==='mailto:')w.metrikaGoal('mail');},true);function mount(){var host=d.createElement('div');host.id='analytics-choice';var root=host.attachShadow({mode:'open'});root.innerHTML=`<style>:host{all:initial}*{box-sizing:border-box}section,button,a{font:14px/1.45 system-ui,sans-serif}section{position:fixed;bottom:14px;left:14px;z-index:2147483645;width:min(410px,calc(100vw - 28px));max-height:80vh;overflow:auto;background:white;color:#1b2c37;border:1px solid #b8c5cc;border-radius:16px;box-shadow:0 6px 26px #14293825;padding:18px;text-align:left}h2{font:600 17px/1.35 system-ui,sans-serif;margin:0 0 7px}p{margin:0 0 14px}nav{display:flex;gap:6px;flex-wrap:wrap}button,a{color:#174c67;cursor:pointer}button{padding:8px 11px;background:#edf5fa;border:1px solid #a2bac5;border-radius:9px;font-weight:600}button:hover,button:focus-visible{background:#d7eaf3}#more,#close{background:transparent;text-decoration:underline;border:0}#settings{position:fixed;left:8px;bottom:8px;font-size:12px;padding:5px 9px;z-index:2147483644;color:#214355;background:#fff}@media(max-width:700px){#settings{bottom:92px;font-size:11px;padding:4px 8px}section{left:8px;bottom:var(--metric-bottom,8px);width:calc(100vw - 16px);max-height:40vh;padding:10px 12px}section,button,a{font-size:12.5px}h2{font-size:14px;margin-bottom:4px}p{margin-bottom:7px}button{padding:6px 10px}}[hidden]{display:none!important}</style><button id="settings" hidden>Настройки аналитики</button><section role="region" aria-labelledby="heading"><h2 id="heading">Разрешить Яндекс Метрику?</h2><p>Считаем посещения, чтобы понимать, сколько людей открывает сайт. Решение можно изменить в настройках аналитики. Сайт работает и при отказе.</p><nav><button id="yes">Разрешить</button><button id="no">Отказаться</button><button id="more" aria-expanded="false">Подробнее</button></nav><div id="detail" hidden><h2>Настройки аналитики</h2><p>Если вы разрешите аналитику, Яндекс Метрика сможет использовать файлы cookie и получать данные о посещении, включая IP-адрес, сведения о браузере и устройстве, адрес сайта, с которого вы пришли (без страницы и запроса), нажатия на ссылки Telegram, ВКонтакте, почты, Инфостарта и скачивания, копирование сообщения и использование калькуляторов (без введённых данных). Вебвизор выключен. Выбор сохраняется в этом браузере. Отказ остановит дальнейшую отправку событий с этой страницы.</p><a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Яндекса</a><button id="close">Закрыть</button></div></section>`;d.body.appendChild(host);function el(sel){return root.querySelector(sel)}function details(show){el('#detail').hidden=!show;el('#more').setAttribute('aria-expanded',String(show))}function panel(show){el('section').hidden=!show;el('#settings').hidden=show;details(false)}function apply(v){choice=v==='yes'||v==='no'?v:null;panel(!choice);if(choice==='yes')start();else stop()}function choose(v){try{localStorage.setItem(key,v)}catch(e){try{localStorage.removeItem(key)}catch(ignored){}}apply(v);el('#settings').focus()}el('#yes').onclick=function(){choose('yes')};el('#no').onclick=function(){choose('no')};el('#more').onclick=function(){details(el('#detail').hidden)};el('#settings').onclick=function(){panel(true);details(true);el('#yes').focus()};el('#close').onclick=function(){panel(false);el('#settings').focus()};root.addEventListener('keydown',function(e){if(e.key==='Escape'){panel(false);el('#settings').focus()}});w.addEventListener('storage',function(e){if(e.key===key||e.key===null)apply(read())});w.addEventListener('pageshow',function(e){if(e.persisted)apply(read())});apply(read());}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',mount,{once:true});else mount()})(window,document);</script></head>
 <body>
@@ -553,7 +580,7 @@ body::after{display:none}
  </div>
 </div></section>
 
-<section class="lead-s" id="zayavka"><div class="w lw">
+<section class="lead-s" id="zayavka"><div class="fix" aria-hidden="true"></div><div class="w lw">
  <div>
   <p class="k rv">Заявка</p>
   <h2 class="rv">Опишите ситуацию <em>коротко</em></h2>
@@ -745,9 +772,24 @@ $$('a[href="#mfc"]').forEach(function(a){a.addEventListener('click',function(e){
 })();
 </script>
 <script>
-(function(){var h=document.querySelector('.hero'),s=h.querySelector('.shot');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(min-width:901px)').matches)return;
-addEventListener('scroll',function(){var y=Math.min(scrollY,h.offsetHeight);s.style.transform='translate3d(0,'+y*.3+'px,0)'},{passive:true})})();
+/* движение идёт только от прокрутки самого человека */
+(function(){var hero=document.querySelector('.hero'),shot=hero.querySelector('.shot'),sec=document.getElementById('process'),
+inner=sec.querySelector('.w'),steps=sec.querySelector('.steps'),travel=0,busy=false,mx=0,my=0;
+var pin=document.createElement('div');pin.className='pin';
+pin.innerHTML='<div class="far"></div><div class="veil"></div><div class="word" aria-hidden="true">четыре шага</div>';
+sec.appendChild(pin);pin.appendChild(inner);inner.removeChild(steps);pin.appendChild(steps);sec.classList.add('hz-on');
+var far=pin.querySelector('.far'),word=pin.querySelector('.word');
+function size(){travel=Math.max(0,steps.scrollWidth-pin.clientWidth);sec.style.height=(pin.offsetHeight+travel*1.25)+'px';draw()}
+function draw(){busy=false;var h=hero.offsetHeight,y=Math.max(0,Math.min(scrollY,h));
+shot.style.transform='translate3d('+mx+'px,'+my+'px,0) scale('+(1.04+.22*y/h)+')';
+var r=sec.getBoundingClientRect(),len=sec.offsetHeight-pin.offsetHeight,p=len>0?Math.max(0,Math.min(1,-r.top/len)):0;
+steps.style.transform='translate3d('+(-travel*p)+'px,0,0)';
+far.style.transform='translate3d('+(-p*pin.clientWidth*.3)+'px,0,0)';
+word.style.transform='translate3d('+(pin.clientWidth*.5-p*(word.offsetWidth*.8+pin.clientWidth*.3))+'px,0,0)'}
+function ask(){if(!busy){busy=true;requestAnimationFrame(draw)}}
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',size);
+if(matchMedia('(pointer:fine)').matches)hero.addEventListener('mousemove',function(e){mx=(e.clientX/innerWidth-.5)*-24;my=(e.clientY/innerHeight-.5)*-16;ask()});
+if(document.fonts)document.fonts.ready.then(size);addEventListener('load',size);size()})();
 </script>
 </body>
 </html>
