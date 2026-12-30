@@ -554,7 +554,7 @@ body{overflow-x:clip}
  <div class="panel on" id="p2">
   <div class="fbox">
    <h3>Какой срок на подачу</h3>
-   <p class="n">Последний день для обращения, с учётом переноса с выходного. Праздничные дни не учитываются, сверяйтесь с календарём.</p>
+   <p class="n">Федеральная пятидневка на 2026 и 2027 годы. Проверьте региональные праздники и специальные сроки по своему делу.</p>
    <div class="fld"><label for="d-type">Что оспариваете</label><select id="d-type"></select></div>
    <div class="fld"><label for="d-date" id="d-lab">Дата</label><input id="d-date" type="date"></div>
    <p class="note" id="d-norm" style="margin:0"></p>
@@ -618,7 +618,7 @@ body{overflow-x:clip}
 <div class="dock"><a class="btn g" data-contact="vk" href="https://vk.me/razbor_po_zakonu" target="_blank" rel="noopener">ВК</a><a class="btn g" data-contact="tg" href="https://t.me/pyankov_vv" target="_blank" rel="noopener">Telegram</a><a class="btn o" data-contact="mail" href="mailto:pyankov.v.v@mail.ru">Почта</a></div>
 <dialog id="ch" aria-labelledby="chh"><h3 id="chh">Куда написать?</h3><p>Сообщение уже заполнено. Для ВК оно скопируется: вставьте его в чат.</p><div class="chb"><a class="btn dk" data-contact="vk" href="https://vk.me/razbor_po_zakonu" target="_blank" rel="noopener">Написать в ВК</a><a class="btn dk" data-contact="tg" href="https://t.me/pyankov_vv" target="_blank" rel="noopener">Telegram</a><a class="btn ol" data-contact="mail" href="mailto:pyankov.v.v@mail.ru">Почта</a></div><button type="button" class="chx">Закрыть</button></dialog>
 
-<script src="legal-calc.js"></script>
+<script src="legal-calc.js?v=20261230"></script>
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -673,6 +673,7 @@ function calc1(){
  if(r.error)return off(r.error,true);
  note.className='';out.textContent=money(r.total);
  note.textContent=r.days?('Просрочка: '+r.days+' дн. Сам долг ('+money(sum)+') вы требуете отдельно, компенсация идёт сверху.'):'Выплата в срок или раньше: компенсации нет.';
+ if(paid > RATES.updated) note.textContent+=' После даты сверки ставок расчёт предварительный. Проверьте ставку Банка России на дату выплаты.';
  var g=r.rows[0].segments;sg.innerHTML=g.map(function(x){return '<li>'+x.fromText+' - '+x.toText+': ставка '+String(x.rate).replace('.',',')+'%, '+x.days+' дн., '+money(x.sum)+'</li>'}).join('');
  calcGoal('c');tg.hidden=false;tg.href=tgLink('Компенсация за задержку выплат','Посчитал в калькуляторе: сумма '+money(sum)+', просрочка '+r.days+' дн., компенсация по ст. 236 ТК '+money(r.total)+'.');
 }
@@ -684,17 +685,21 @@ var sel=$('#d-type');Object.keys(LegalCalc.TYPES).forEach(function(k){var o=docu
 function calc2(){
  var t=LegalCalc.TYPES[sel.value];$('#d-lab').textContent=t.from;$('#d-norm').textContent=t.norm+': '+t.rule+'.';
  var out=$('#d-out'),note=$('#d-note'),small=$('#d-small'),v=$('#d-date').value;
- small.textContent=t.info?'Ответ должен прийти до':'Подавайте не позже';
+ small.textContent=t.info?'Ориентир для ответа':'Ориентировочная дата';$('#d-tg').hidden=true;
  if(!v){out.textContent='-';note.textContent='Выберите дату.';return}
  var r=LegalCalc.deadline(sel.value,v);if(r.error){out.textContent='-';note.textContent=r.error;return}
- out.textContent=r.moved?r.nominal:r.endText;
+ var move=r.covered && !t.info;
+ var resultDate=move?r.endText:r.nominal;
+ out.textContent=resultDate;
  var td=LegalCalc.parse(today());
- var base=r.moved?LegalCalc.parse(r.nominal.split('.').reverse().join('-')):r.end;
+ var base=move?r.end:LegalCalc.parse(r.nominal.split('.').reverse().join('-'));
  var left=Math.round((base-td)/LegalCalc.DAY),s='';
  if(left>0)s='Осталось '+left+' дн.';else if(left===0)s='Срок заканчивается сегодня.';else s=t.info?'Срок уже вышел: можно напомнить о себе и пожаловаться вышестоящему органу.':'Срок прошёл '+(-left)+' дн. назад. '+(t.recover||'')+' Напишите мне, разберём.';
- if(r.moved)s+=' Эта дата выпадает на выходной. Для сроков по ГК перенос на ближайший рабочий день ('+r.endText+') предусмотрен ст. 193 ГК, для других норм проверьте отдельно, поэтому ориентируйтесь на первую дату.';
- note.textContent=s+' Праздничные дни я в расчёте не учитываю.';
- calcGoal('d');var tg=$('#d-tg');tg.hidden=false;tg.href=tgLink('Срок обращения','Посчитал в калькуляторе: '+t.name+', отсчёт с '+v.split('-').reverse().join('.')+', последний день '+(r.moved?r.nominal:r.endText)+'.');
+ if(r.moved && move)s+=' Исходная дата '+r.nominal+' приходится на нерабочий день. Ближайший рабочий день по федеральному календарю: '+r.endText+'.';
+ if(!r.covered)s+=' Для этого периода полного календаря нет. Указана исходная дата без переноса, проверьте её самостоятельно.';
+ if(t.info)s+=' Это общий срок рассмотрения обращения без продления и времени доставки.';
+ note.textContent=s;
+ calcGoal('d');var tg=$('#d-tg');tg.hidden=false;tg.href=tgLink('Срок обращения','Посчитал в калькуляторе: '+t.name+', отсчёт с '+v.split('-').reverse().join('.')+', ориентировочная дата '+resultDate+'.');
 }
 sel.addEventListener('change',calc2);$('#d-date').addEventListener('input',calc2);calc2();
 
